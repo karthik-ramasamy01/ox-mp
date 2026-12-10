@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Oxford Master Painters</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <!-- Self-contained: this page can be served at any address, so it doesn't rely on relative files. -->
+  <style>
+    :root { --stone: #E9DFC9; --ink: #1E2A2B; --ink-soft: #4A5556; --brick: #B5553C; --ochre: #D9A441; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;
+      background: var(--stone); color: var(--ink);
+      font: 400 17px/1.6 "Instrument Sans", system-ui, sans-serif; text-align: center;
+    }
+    .code { font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    .num { position: relative; display: inline-block; margin: 18px 0 8px; font: 800 clamp(7rem, 28vw, 15rem)/.85 Fraunces, Georgia, serif; letter-spacing: -.05em; font-variation-settings: "SOFT" 100, "opsz" 144; color: var(--brick); }
+    .drips { position: absolute; left: 6%; right: 6%; top: 82%; height: 80px; pointer-events: none; }
+    .drips i { position: absolute; top: 0; width: 14px; border-radius: 0 0 7px 7px; background: var(--brick); transform-origin: top; animation: drip 2.4s cubic-bezier(.2,.7,.2,1) infinite alternate; }
+    @keyframes drip { from { transform: scaleY(.35); } }
+    h1 { margin: 70px 0 10px; font: 700 clamp(2rem, 6vw, 3rem)/1 Fraunces, Georgia, serif; letter-spacing: -.02em; font-variation-settings: "SOFT" 100; }
+    h1 em { font-weight: 300; color: var(--brick); }
+    p { margin: 0 auto; max-width: 34ch; color: var(--ink-soft); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+    a.btn { display: inline-flex; padding: 14px 22px; border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); }
+    a.btn--ink { background: var(--ink); color: var(--stone); }
+    a.btn:hover { background: var(--brick); border-color: var(--brick); color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .drips i { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">Oxford Master Painters</p>
+    <div class="num" aria-hidden="true">404
+      <span class="drips"><i style="left:8%;height:46px"></i><i style="left:34%;height:72px;animation-delay:.4s"></i><i style="left:61%;height:34px;animation-delay:.8s"></i><i style="left:86%;height:58px;animation-delay:.2s"></i></span>
+    </div>
+    <h1>This wall's <em>still bare.</em></h1>
+    <p>The page you were after isn't here — it may have moved. Let's get you back to something finished.</p>
+    <div class="actions">
+      <a class="btn btn--ink" id="home" href="/">Back to the website</a>
+      <a class="btn" id="quote" href="/#quote">Get a quote</a>
+      <a class="btn" href="tel:+447577846896">Call 07577 846896</a>
+    </div>
+  </main>
+  <script>
+    // On GitHub Pages the site lives under /ox-mp/; on the custom domain it's at the root.
+    var base = location.pathname.indexOf("/ox-mp/") === 0 ? "/ox-mp/" : "/";
+    document.getElementById("home").href = base;
+    document.getElementById("quote").href = base + "#quote";
+  </script>
+</body>
+</html>

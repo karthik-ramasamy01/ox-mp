@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://karthik-ramasamy01.github.io/ox-mp/sitemap.xml

@@ -53,6 +53,15 @@ Enquiries then arrive by email with the customer's email set as reply-to. A hidd
 `privacy.html` is linked from the form and the footer. If anything about how you handle enquiries
 changes (e.g. you stop using Formspree, add analytics), update that page.
 
+## Sharing, icons and search
+- `og-image.png` — the preview card shown when the link is shared (WhatsApp, Facebook, etc.).
+- `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` — home-screen icons.
+- `sitemap.xml`, `robots.txt` — help Google find the pages. `404.html` — the "page not found" page.
+
+**When the domain is connected:** replace `https://karthik-ramasamy01.github.io/ox-mp/` with
+`https://oxfordmasterpainters.co.uk/` in `index.html` (canonical, og:url, og:image, JSON-LD),
+`sitemap.xml` and `robots.txt`.
+
 ## Before going live — facts to confirm with Shaban
 - Father-and-son team; covering Oxford & Oxfordshire.
 - Checkatrade score / review count (site says 9.8 and 36+; Checkatrade may now show ~40+).
