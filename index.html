@@ -314,86 +314,208 @@
     <header class="sec-head vis__head">
       <p class="code">OMP 003 · Isis Mist</p>
       <h2>Try it before<br>we <em>paint</em> it.</h2>
-      <p class="sec-head__lede">Pick a part of the room, then a colour. When you like it, send it to us with your quote.</p>
+      <p class="sec-head__lede">Pick a room, tap a surface, choose a colour — then see it in morning light or by lamplight. Share it, or send it to us with your quote.</p>
     </header>
+
+    <div class="scenes" role="tablist" aria-label="Room">
+      <button type="button" role="tab" data-scene="living" aria-selected="true">Living room</button>
+      <button type="button" role="tab" data-scene="bedroom" aria-selected="false">Bedroom</button>
+      <button type="button" role="tab" data-scene="kitchen" aria-selected="false">Kitchen</button>
+      <button type="button" role="tab" data-scene="front" aria-selected="false">Front of house</button>
+    </div>
 
     <div class="vis__grid">
       <div class="room">
-        <svg class="room__svg" viewBox="0 0 800 520" role="img" aria-label="Illustrated room showing your chosen colours">
-          <defs>
-            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#E4EEF1"/><stop offset="1" stop-color="#A9BFC6"/>
-            </linearGradient>
-            <radialGradient id="light" cx=".3" cy=".35" r=".75">
-              <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
+        <div class="room__stage" data-light="day">
 
-          <polygon data-part="ceiling" points="0,0 800,0 690,80 110,80"/>
-          <polygon data-part="walls" points="0,0 110,80 110,420 0,520"/>
-          <rect    data-part="walls" x="110" y="80" width="580" height="340"/>
-          <polygon data-part="walls" points="800,0 690,80 690,420 800,520"/>
-          <!-- shade for depth, whatever the colour -->
-          <polygon class="shade" points="0,0 110,80 110,420 0,520" opacity=".12"/>
-          <polygon class="shade" points="800,0 690,80 690,420 800,520" opacity=".07"/>
-          <polygon class="shade" points="0,0 800,0 690,80 110,80" opacity=".05"/>
+          <!-- LIVING ROOM -->
+          <svg class="room__svg is-on" data-scene="living" viewBox="0 0 800 520" role="img" aria-label="Illustrated living room showing your chosen colours">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4EEF1"/><stop offset="1" stop-color="#A9BFC6"/></linearGradient>
+              <radialGradient id="light" cx=".3" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <polygon data-part="ceiling" points="0,0 800,0 690,80 110,80"/>
+            <polygon data-part="walls" points="0,0 110,80 110,420 0,520"/>
+            <rect    data-part="walls" x="110" y="80" width="580" height="340"/>
+            <polygon data-part="walls" points="800,0 690,80 690,420 800,520"/>
+            <polygon class="shade" points="0,0 110,80 110,420 0,520" opacity=".12"/>
+            <polygon class="shade" points="800,0 690,80 690,420 800,520" opacity=".07"/>
+            <polygon class="shade" points="0,0 800,0 690,80 110,80" opacity=".05"/>
+            <polygon points="0,520 110,420 690,420 800,520" fill="#A07B56"/>
+            <g stroke="#000" stroke-opacity=".14" stroke-width="1.5"><line x1="88" y1="440" x2="712" y2="440"/><line x1="60" y1="465" x2="740" y2="465"/><line x1="27" y1="495" x2="773" y2="495"/></g>
+            <rect    data-part="woodwork" x="110" y="402" width="580" height="18"/>
+            <polygon data-part="woodwork" points="0,498 110,402 110,420 0,520"/>
+            <polygon data-part="woodwork" points="800,498 690,402 690,420 800,520"/>
+            <rect data-part="woodwork" x="168" y="128" width="194" height="204"/>
+            <rect x="182" y="142" width="166" height="176" fill="url(#glass)"/>
+            <rect data-part="woodwork" x="262" y="142" width="6" height="176"/>
+            <rect data-part="woodwork" x="182" y="226" width="166" height="6"/>
+            <rect data-part="woodwork" x="158" y="330" width="214" height="10"/>
+            <rect data-part="woodwork" x="470" y="160" width="140" height="242"/>
+            <rect data-part="door" x="482" y="172" width="116" height="230"/>
+            <g fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"><rect x="496" y="186" width="88" height="92"/><rect x="496" y="292" width="88" height="96"/></g>
+            <circle cx="586" cy="292" r="5" fill="#C9A25B"/>
+            <rect width="800" height="520" fill="url(#light)" pointer-events="none"/>
+            <g pointer-events="none">
+              <rect x="150" y="345" width="230" height="58" rx="10" fill="#7A5A44"/>
+              <rect x="140" y="385" width="250" height="38" rx="8" fill="#8C6A4F"/>
+              <rect x="128" y="362" width="30" height="66" rx="9" fill="#6E513D"/>
+              <rect x="372" y="362" width="30" height="66" rx="9" fill="#6E513D"/>
+              <rect x="148" y="426" width="8" height="12" fill="#3B2B20"/><rect x="374" y="426" width="8" height="12" fill="#3B2B20"/>
+              <rect x="175" y="360" width="46" height="34" rx="8" fill="#D9A441" opacity=".9"/>
+              <ellipse cx="652" cy="330" rx="14" ry="40" fill="#5E7A4E" transform="rotate(-18 652 330)"/>
+              <ellipse cx="668" cy="335" rx="12" ry="36" fill="#6F8B5E" transform="rotate(20 668 335)"/>
+              <ellipse cx="660" cy="320" rx="10" ry="44" fill="#4F6A42"/>
+              <path d="M642 368h38l-5 44h-28z" fill="#B5553C"/>
+              <line x1="400" y1="80" x2="400" y2="120" stroke="#2A2F33" stroke-width="2"/>
+              <path d="M382 120h36l-6 18h-24z" fill="#F5E3C0"/>
+            </g>
+          </svg>
 
-          <polygon points="0,520 110,420 690,420 800,520" fill="#A07B56"/>
-          <g stroke="#000" stroke-opacity=".14" stroke-width="1.5">
-            <line x1="88" y1="440" x2="712" y2="440"/><line x1="60" y1="465" x2="740" y2="465"/><line x1="27" y1="495" x2="773" y2="495"/>
-          </g>
+          <!-- BEDROOM -->
+          <svg class="room__svg" data-scene="bedroom" viewBox="0 0 800 520" role="img" aria-label="Illustrated bedroom showing your chosen colours">
+            <defs>
+              <linearGradient id="glass-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4EEF1"/><stop offset="1" stop-color="#A9BFC6"/></linearGradient>
+            </defs>
+            <polygon data-part="ceiling" points="0,0 800,0 690,80 110,80"/>
+            <polygon data-part="walls" points="0,0 110,80 110,420 0,520"/>
+            <rect    data-part="feature" x="110" y="80" width="580" height="340"/>
+            <polygon data-part="walls" points="800,0 690,80 690,420 800,520"/>
+            <polygon class="shade" points="0,0 110,80 110,420 0,520" opacity=".12"/>
+            <polygon class="shade" points="800,0 690,80 690,420 800,520" opacity=".07"/>
+            <polygon class="shade" points="0,0 800,0 690,80 110,80" opacity=".05"/>
+            <polygon points="0,520 110,420 690,420 800,520" fill="#CDBFAE"/>
+            <rect    data-part="woodwork" x="110" y="402" width="580" height="18"/>
+            <polygon data-part="woodwork" points="0,498 110,402 110,420 0,520"/>
+            <polygon data-part="woodwork" points="800,498 690,402 690,420 800,520"/>
+            <polygon data-part="woodwork" points="708,150 776,108 776,336 708,326"/>
+            <polygon points="716,160 768,128 768,326 716,318" fill="url(#glass-b)"/>
+            <polygon data-part="woodwork" points="740,146 745,143 745,322 740,321"/>
+            <g pointer-events="none">
+              <rect x="300" y="200" width="200" height="66" fill="#E6DCCB" stroke="#FBF8F1" stroke-width="8"/>
+              <path d="M310 258l50-38 40 26 36-20 54 32z" fill="#6F8B5E" opacity=".8"/>
+              <rect x="250" y="290" width="300" height="80" rx="8" fill="#8C6A4F"/>
+              <rect x="232" y="350" width="336" height="80" rx="10" fill="#F3EFE6"/>
+              <rect x="232" y="390" width="336" height="26" fill="#D9A441" opacity=".85"/>
+              <rect x="262" y="330" width="110" height="34" rx="12" fill="#FBF8F1"/>
+              <rect x="428" y="330" width="110" height="34" rx="12" fill="#FBF8F1"/>
+              <rect x="150" y="350" width="62" height="62" fill="#B39577"/>
+              <rect x="588" y="350" width="62" height="62" fill="#B39577"/>
+              <path d="M163 314h36l-6 30h-24z" fill="#F5E3C0"/><rect x="179" y="344" width="4" height="8" fill="#2A2F33"/>
+              <path d="M601 314h36l-6 30h-24z" fill="#F5E3C0"/><rect x="617" y="344" width="4" height="8" fill="#2A2F33"/>
+            </g>
+          </svg>
 
-          <rect    data-part="woodwork" x="110" y="402" width="580" height="18"/>
-          <polygon data-part="woodwork" points="0,498 110,402 110,420 0,520"/>
-          <polygon data-part="woodwork" points="800,498 690,402 690,420 800,520"/>
+          <!-- KITCHEN -->
+          <svg class="room__svg" data-scene="kitchen" viewBox="0 0 800 520" role="img" aria-label="Illustrated kitchen showing your chosen colours">
+            <defs>
+              <linearGradient id="glass-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4EEF1"/><stop offset="1" stop-color="#A9BFC6"/></linearGradient>
+              <pattern id="tiles-k" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#F4F0E8"/><path d="M0 11.5H24M23.5 0V12" stroke="#D8D0C2" stroke-width="1"/></pattern>
+            </defs>
+            <polygon data-part="ceiling" points="0,0 800,0 690,80 110,80"/>
+            <polygon data-part="walls" points="0,0 110,80 110,420 0,520"/>
+            <rect    data-part="walls" x="110" y="80" width="580" height="340"/>
+            <polygon data-part="walls" points="800,0 690,80 690,420 800,520"/>
+            <polygon class="shade" points="0,0 110,80 110,420 0,520" opacity=".12"/>
+            <polygon class="shade" points="800,0 690,80 690,420 800,520" opacity=".07"/>
+            <polygon class="shade" points="0,0 800,0 690,80 110,80" opacity=".05"/>
+            <polygon points="0,520 110,420 690,420 800,520" fill="#B9B2A6"/>
+            <g stroke="#000" stroke-opacity=".1" stroke-width="1.5"><line x1="88" y1="440" x2="712" y2="440"/><line x1="60" y1="465" x2="740" y2="465"/><line x1="27" y1="495" x2="773" y2="495"/><line x1="300" y1="420" x2="250" y2="520"/><line x1="500" y1="420" x2="550" y2="520"/></g>
+            <rect x="150" y="232" width="500" height="64" fill="url(#tiles-k)"/>
+            <rect data-part="woodwork" x="350" y="104" width="100" height="120"/>
+            <rect x="360" y="114" width="80" height="100" fill="url(#glass-k)"/>
+            <rect data-part="woodwork" x="397" y="114" width="6" height="100"/>
+            <rect data-part="cabinets" x="150" y="104" width="190" height="104"/>
+            <rect data-part="cabinets" x="460" y="104" width="190" height="104"/>
+            <rect data-part="cabinets" x="150" y="306" width="500" height="96"/>
+            <rect data-part="woodwork" x="150" y="402" width="500" height="18"/>
+            <rect data-part="woodwork" x="110" y="402" width="40" height="18"/><rect data-part="woodwork" x="650" y="402" width="40" height="18"/>
+            <g fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2.5" pointer-events="none">
+              <rect x="160" y="114" width="80" height="84"/><rect x="250" y="114" width="80" height="84"/>
+              <rect x="470" y="114" width="80" height="84"/><rect x="560" y="114" width="80" height="84"/>
+              <rect x="160" y="316" width="110" height="76"/><rect x="410" y="316" width="110" height="76"/><rect x="530" y="316" width="110" height="76"/>
+            </g>
+            <g pointer-events="none">
+              <rect x="280" y="316" width="120" height="76" fill="#2A2F33"/><rect x="292" y="330" width="96" height="40" fill="#3E474B"/>
+              <rect x="140" y="296" width="520" height="12" fill="#E8E2D6"/>
+              <g fill="#C9A25B"><rect x="230" y="150" width="4" height="16"/><rect x="256" y="150" width="4" height="16"/><rect x="540" y="150" width="4" height="16"/><rect x="566" y="150" width="4" height="16"/><rect x="200" y="322" width="30" height="4"/><rect x="450" y="322" width="30" height="4"/><rect x="570" y="322" width="30" height="4"/></g>
+              <line x1="300" y1="80" x2="300" y2="140" stroke="#2A2F33" stroke-width="2"/><path d="M284 140h32l-6 16h-20z" fill="#1E2A2B"/>
+              <line x1="500" y1="80" x2="500" y2="140" stroke="#2A2F33" stroke-width="2"/><path d="M484 140h32l-6 16h-20z" fill="#1E2A2B"/>
+              <path d="M420 282c0-14 20-14 20 0z" fill="#6F8B5E"/><rect x="418" y="282" width="24" height="14" fill="#B5553C"/>
+            </g>
+          </svg>
 
-          <!-- window -->
-          <rect data-part="woodwork" x="168" y="128" width="194" height="204"/>
-          <rect x="182" y="142" width="166" height="176" fill="url(#glass)"/>
-          <rect data-part="woodwork" x="262" y="142" width="6" height="176"/>
-          <rect data-part="woodwork" x="182" y="226" width="166" height="6"/>
-          <rect data-part="woodwork" x="158" y="330" width="214" height="10"/>
+          <!-- FRONT OF HOUSE -->
+          <svg class="room__svg" data-scene="front" viewBox="0 0 800 520" role="img" aria-label="Illustrated house front showing your chosen colours">
+            <defs>
+              <linearGradient id="sky-x" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD3DE"/><stop offset="1" stop-color="#EAE3D2"/></linearGradient>
+              <linearGradient id="glass-x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8D7DD"/><stop offset="1" stop-color="#7F969E"/></linearGradient>
+            </defs>
+            <rect width="800" height="520" fill="url(#sky-x)"/>
+            <rect x="0" y="120" width="150" height="330" fill="#C9B79A"/><rect x="650" y="120" width="150" height="330" fill="#B9C7C4"/>
+            <polygon points="0,120 150,120 150,90 0,90" fill="#3C4447"/><polygon points="650,90 800,90 800,120 650,120" fill="#3C4447"/>
+            <polygon points="140,110 400,40 660,110" fill="#3C4447"/>
+            <rect x="520" y="44" width="34" height="56" fill="#9A5A45"/>
+            <rect data-part="walls" x="150" y="110" width="500" height="340"/>
+            <rect data-part="trim" x="144" y="104" width="512" height="12"/>
+            <g>
+              <rect data-part="trim" x="196" y="150" width="96" height="120"/><rect x="206" y="160" width="76" height="100" fill="url(#glass-x)"/><rect data-part="trim" x="241" y="160" width="6" height="100"/><rect data-part="trim" x="206" y="207" width="76" height="6"/>
+              <rect data-part="trim" x="508" y="150" width="96" height="120"/><rect x="518" y="160" width="76" height="100" fill="url(#glass-x)"/><rect data-part="trim" x="553" y="160" width="6" height="100"/><rect data-part="trim" x="518" y="207" width="76" height="6"/>
+              <rect data-part="trim" x="196" y="300" width="96" height="110"/><rect x="206" y="310" width="76" height="90" fill="url(#glass-x)"/><rect data-part="trim" x="241" y="310" width="6" height="90"/>
+              <rect data-part="trim" x="508" y="300" width="96" height="110"/><rect x="518" y="310" width="76" height="90" fill="url(#glass-x)"/><rect data-part="trim" x="553" y="310" width="6" height="90"/>
+              <rect data-part="trim" x="188" y="270" width="112" height="9"/><rect data-part="trim" x="500" y="270" width="112" height="9"/>
+              <rect data-part="trim" x="188" y="410" width="112" height="9"/><rect data-part="trim" x="500" y="410" width="112" height="9"/>
+              <rect data-part="trim" x="352" y="150" width="96" height="120"/><rect x="362" y="160" width="76" height="100" fill="url(#glass-x)"/><rect data-part="trim" x="397" y="160" width="6" height="100"/>
+              <rect data-part="trim" x="344" y="270" width="112" height="9"/>
+              <path data-part="trim" d="M352 334a48 48 0 0 1 96 0z"/>
+              <path d="M362 334a38 38 0 0 1 76 0z" fill="url(#glass-x)"/>
+              <rect data-part="trim" x="352" y="334" width="96" height="116"/>
+              <rect data-part="door" x="364" y="340" width="72" height="110"/>
+            </g>
+            <g fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2.5" pointer-events="none"><rect x="374" y="350" width="52" height="40"/><rect x="374" y="398" width="52" height="44"/></g>
+            <circle cx="400" cy="394" r="4" fill="#C9A25B" pointer-events="none"/>
+            <rect x="0" y="450" width="800" height="70" fill="#9C978E"/>
+            <rect x="340" y="450" width="120" height="10" fill="#C8C2B5"/><rect x="330" y="460" width="140" height="10" fill="#B8B2A5"/>
+            <g data-part="railings">
+              <rect x="150" y="452" width="180" height="5"/><rect x="470" y="452" width="180" height="5"/>
+              <rect x="150" y="500" width="180" height="4"/><rect x="470" y="500" width="180" height="4"/>
+            </g>
+            <g data-part="railings" id="rails-x"></g>
+            <g pointer-events="none">
+              <rect x="300" y="420" width="26" height="30" fill="#B5553C"/><ellipse cx="313" cy="414" rx="18" ry="14" fill="#6F8B5E"/>
+              <rect x="474" y="420" width="26" height="30" fill="#B5553C"/><ellipse cx="487" cy="414" rx="18" ry="14" fill="#6F8B5E"/>
+              <rect x="388" y="306" width="24" height="18" rx="3" fill="#F5E3C0"/>
+            </g>
+          </svg>
 
-          <!-- door -->
-          <rect data-part="woodwork" x="470" y="160" width="140" height="242"/>
-          <rect data-part="door" x="482" y="172" width="116" height="230"/>
-          <g fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3">
-            <rect x="496" y="186" width="88" height="92"/><rect x="496" y="292" width="88" height="96"/>
-          </g>
-          <circle cx="586" cy="292" r="5" fill="#C9A25B"/>
-
-          <rect width="800" height="520" fill="url(#light)" pointer-events="none"/>
-
-          <!-- sofa -->
-          <g pointer-events="none">
-            <rect x="150" y="345" width="230" height="58" rx="10" fill="#7A5A44"/>
-            <rect x="140" y="385" width="250" height="38" rx="8" fill="#8C6A4F"/>
-            <rect x="128" y="362" width="30" height="66" rx="9" fill="#6E513D"/>
-            <rect x="372" y="362" width="30" height="66" rx="9" fill="#6E513D"/>
-            <rect x="148" y="426" width="8" height="12" fill="#3B2B20"/><rect x="374" y="426" width="8" height="12" fill="#3B2B20"/>
-            <rect x="175" y="360" width="46" height="34" rx="8" fill="#D9A441" opacity=".9"/>
-          </g>
-          <!-- plant -->
-          <g pointer-events="none">
-            <ellipse cx="652" cy="330" rx="14" ry="40" fill="#5E7A4E" transform="rotate(-18 652 330)"/>
-            <ellipse cx="668" cy="335" rx="12" ry="36" fill="#6F8B5E" transform="rotate(20 668 335)"/>
-            <ellipse cx="660" cy="320" rx="10" ry="44" fill="#4F6A42"/>
-            <path d="M642 368h38l-5 44h-28z" fill="#B5553C"/>
-          </g>
-        </svg>
-        <p class="room__caption code" id="room-caption"></p>
+          <div class="room__light room__light--morning" aria-hidden="true"></div>
+          <div class="room__light room__light--evening" aria-hidden="true"></div>
+          <div class="room__light room__light--lamp" aria-hidden="true"></div>
+          <div class="room__light room__light--glow" aria-hidden="true"></div>
+        </div>
+        <div class="room__foot">
+          <p class="room__caption code" id="room-caption"></p>
+          <div class="lights" role="radiogroup" aria-label="Light">
+            <button type="button" role="radio" data-light="morning" aria-checked="false">Morning</button>
+            <button type="button" role="radio" data-light="day" aria-checked="true">Daylight</button>
+            <button type="button" role="radio" data-light="evening" aria-checked="false">Evening</button>
+            <button type="button" role="radio" data-light="lamp" aria-checked="false">Lamp-lit</button>
+          </div>
+        </div>
       </div>
 
       <div class="vis__panel">
-        <div class="parts" role="tablist" aria-label="Part of the room">
-          <button type="button" role="tab" data-part="walls" aria-selected="true">Walls</button>
-          <button type="button" role="tab" data-part="woodwork" aria-selected="false">Woodwork</button>
-          <button type="button" role="tab" data-part="door" aria-selected="false">Door</button>
-          <button type="button" role="tab" data-part="ceiling" aria-selected="false">Ceiling</button>
-        </div>
+        <div class="parts" role="tablist" aria-label="Surface"></div>
         <div class="palette" role="radiogroup" aria-label="Colour"></div>
         <p class="vis__small">Colour names are ours, for fun. We'll match the real paint from whichever brand you choose.</p>
-        <button class="btn btn--ink btn--wide magnetic" type="button" id="vis-send">Quote me in these colours →</button>
+        <div class="vis__actions">
+          <button class="btn btn--ink btn--wide magnetic" type="button" id="vis-send">Quote me in these colours →</button>
+          <button class="btn btn--line btn--wide" type="button" id="vis-share">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Share my colours
+          </button>
+          <p class="vis__msg" id="vis-msg" role="status"></p>
+        </div>
       </div>
     </div>
   </section>

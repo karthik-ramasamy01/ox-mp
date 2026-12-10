@@ -51,7 +51,7 @@ function scrollToTarget(target) {
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
-  const id = a.getAttribute("href");
+  const id = a.getAttribute("href").split("?")[0];
   const target = id === "#top" ? 0 : $(id);
   if (target === null) return;
   e.preventDefault();
@@ -118,11 +118,35 @@ const cursor = (() => {
 
 /* ── Room visualiser ────────────────────────────────────────────── */
 const room = (() => {
-  const state = { walls: "Jericho Sage", woodwork: "Summertown White", door: "Cherwell", ceiling: "Summertown White" };
-  const LABEL = { walls: "Walls", woodwork: "Woodwork", door: "Door", ceiling: "Ceiling" };
-  let part = "walls";
-  const pal = $(".palette");
-  const caption = $("#room-caption");
+  const SCENES = {
+    living:  { label: "Living room",    parts: { walls: "Walls", woodwork: "Woodwork", door: "Door", ceiling: "Ceiling" },
+               start: { walls: "Jericho Sage", woodwork: "Summertown White", door: "Cherwell", ceiling: "Summertown White" } },
+    bedroom: { label: "Bedroom",        parts: { feature: "Feature wall", walls: "Walls", woodwork: "Woodwork", ceiling: "Ceiling" },
+               start: { feature: "Cowley Slate", walls: "Bodleian Stone", woodwork: "Summertown White", ceiling: "Summertown White" } },
+    kitchen: { label: "Kitchen",        parts: { cabinets: "Cabinets", walls: "Walls", woodwork: "Woodwork", ceiling: "Ceiling" },
+               start: { cabinets: "Port Meadow", walls: "Summertown White", woodwork: "Summertown White", ceiling: "Summertown White" } },
+    front:   { label: "Front of house", parts: { walls: "Walls", trim: "Windows & trim", door: "Front door", railings: "Railings" },
+               start: { walls: "Isis Mist", trim: "Summertown White", door: "Merton Brick", railings: "Radcliffe Ink" } },
+  };
+  const LIGHTS = { morning: "Morning", day: "Daylight", evening: "Evening", lamp: "Lamp-lit" };
+  const state = Object.fromEntries(Object.entries(SCENES).map(([k, s]) => [k, { ...s.start }]));
+  let scene = "living", part = "walls", light = "day";
+
+  const stage = $(".room__stage"), pal = $(".palette"), partsBox = $(".parts");
+  const caption = $("#room-caption"), msgEl = $("#vis-msg");
+  const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, "-");
+  const bySlug = (s) => PAINTS.find((p) => slug(p.name) === s);
+  const svgOf = (k) => $(`.room__svg[data-scene="${k}"]`);
+
+  // railings on the house front: a row of bars with spear tops
+  const rails = $("#rails-x");
+  if (rails) {
+    let bars = "";
+    for (const [a, b] of [[156, 330], [476, 650]]) {
+      for (let x = a; x <= b; x += 14) bars += `<rect x="${x - 1.5}" y="446" width="3" height="58"/><path d="M${x - 4} 448l4-9 4 9z"/>`;
+    }
+    rails.innerHTML = bars;
+  }
 
   PAINTS.forEach((p) => {
     const b = document.createElement("button");
@@ -131,41 +155,118 @@ const room = (() => {
     b.dataset.name = p.name;
     b.style.setProperty("--c", p.hex);
     b.innerHTML = `<span class="sw"></span><span class="nm">${p.name}</span>`;
-    b.addEventListener("click", () => { state[part] = p.name; render(); });
+    b.addEventListener("click", () => { state[scene][part] = p.name; render(); });
     pal.appendChild(b);
   });
 
+  function buildParts() {
+    partsBox.innerHTML = "";
+    for (const [k, label] of Object.entries(SCENES[scene].parts)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.dataset.part = k;
+      b.textContent = label;
+      b.addEventListener("click", () => selectPart(k));
+      partsBox.appendChild(b);
+    }
+  }
+
   function selectPart(next) {
     part = next;
-    $$(".parts button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.part === part)));
-    const els = $$(`.room__svg [data-part="${part}"]`);
+    $$("button", partsBox).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.part === part)));
+    const els = $$(`[data-part="${part}"]`, svgOf(scene));
     els.forEach((e) => e.classList.add("is-target"));
     setTimeout(() => els.forEach((e) => e.classList.remove("is-target")), 500);
     render();
   }
 
-  function render() {
-    for (const [k, name] of Object.entries(state)) {
-      $$(`.room__svg [data-part="${k}"]`).forEach((e) => { e.style.fill = paintByName(name).hex; });
-    }
-    $$("button", pal).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.name === state[part])));
+  function selectScene(next) {
+    scene = next;
+    $$(".scenes button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.scene === scene)));
+    $$(".room__svg").forEach((s) => s.classList.toggle("is-on", s.dataset.scene === scene));
+    stage.dataset.scene = scene;
+    buildParts();
+    selectPart(Object.keys(SCENES[scene].parts)[0]);
+  }
+
+  function setLight(next) {
+    light = next;
+    stage.dataset.light = light;
+    $$(".lights button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.light === light)));
     caption.textContent = summary();
   }
-  const summary = () => Object.entries(state).map(([k, v]) => `${LABEL[k]}: ${v}`).join(" · ");
 
-  $$(".parts button").forEach((b) => b.addEventListener("click", () => selectPart(b.dataset.part)));
-  $$(".room__svg [data-part]").forEach((e) => e.addEventListener("click", () => selectPart(e.dataset.part)));
+  function render() {
+    for (const [k, name] of Object.entries(state[scene])) {
+      $$(`[data-part="${k}"]`, svgOf(scene)).forEach((e) => { e.style.fill = paintByName(name).hex; });
+    }
+    $$("button", pal).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.name === state[scene][part])));
+    caption.textContent = summary();
+  }
+
+  const summary = () => `${SCENES[scene].label} · ` +
+    Object.entries(SCENES[scene].parts).map(([k, label]) => `${label}: ${state[scene][k]}`).join(" · ") +
+    (light === "day" ? "" : ` · ${LIGHTS[light]}`);
+
+  // a link that reopens this exact room, colours and light
+  function shareLink() {
+    const q = new URLSearchParams({ room: scene, light });
+    for (const [k, v] of Object.entries(state[scene])) q.set(k, slug(v));
+    return `${location.origin}${location.pathname}#colours?${q.toString()}`;
+  }
+
+  function readLink() {
+    const m = location.hash.match(/^#colours\?(.+)$/);
+    if (!m) return false;
+    const q = new URLSearchParams(m[1]);
+    const sc = q.get("room");
+    if (!SCENES[sc]) return false;
+    for (const k of Object.keys(SCENES[sc].parts)) {
+      const p = bySlug(q.get(k) || "");
+      if (p) state[sc][k] = p.name;
+    }
+    selectScene(sc);
+    if (LIGHTS[q.get("light")]) setLight(q.get("light"));
+    return true;
+  }
+
+  $$(".scenes button").forEach((b) => b.addEventListener("click", () => selectScene(b.dataset.scene)));
+  $$(".lights button").forEach((b) => b.addEventListener("click", () => setLight(b.dataset.light)));
+  $$(".room__svg").forEach((svg) => svg.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-part]");
+    if (el && SCENES[scene].parts[el.dataset.part]) selectPart(el.dataset.part);
+  }));
+
+  $("#vis-share").addEventListener("click", async () => {
+    const url = shareLink();
+    const text = `My colour ideas for the ${SCENES[scene].label.toLowerCase()}: ${summary()}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: "My Oxford Master Painters colours", text, url }); return; }
+      await navigator.clipboard.writeText(url);
+      msgEl.textContent = "Link copied — paste it into WhatsApp, a text or an email.";
+    } catch (_) {
+      msgEl.textContent = url;
+    }
+  });
 
   $("#vis-send").addEventListener("click", () => {
     const details = $("#wiz-details");
-    const line = `Colour ideas — ${summary()}`;
+    const line = `Colour ideas — ${summary()}\n${shareLink()}`;
     details.value = details.value ? `${line}\n${details.value}` : line;
-    const interior = $('#wiz input[value="Interior"]');
-    if (interior) interior.checked = true;
+    const job = $(`#wiz input[value="${scene === "front" ? "Exterior" : "Interior"}"]`);
+    if (job) job.checked = true;
     scrollToTarget($("#quote"));
   });
 
-  render();
+  buildParts();
+  selectPart("walls");
+  setLight("day");
+  // Each scene starts with its own colours painted in.
+  for (const k of Object.keys(SCENES)) {
+    for (const [p, name] of Object.entries(state[k])) $$(`[data-part="${p}"]`, svgOf(k)).forEach((e) => { e.style.fill = paintByName(name).hex; });
+  }
+  return { readLink };
 })();
 
 /* ── Quote wizard ───────────────────────────────────────────────── */
@@ -517,3 +618,4 @@ function extras() {
 if (motion) { scrollScenes(); extras(); }
 else $(".foot__word").style.setProperty("--fill", "100%");
 loader(intro);
+if (room.readLink()) setTimeout(() => scrollToTarget($("#colours")), motion ? 900 : 0);
