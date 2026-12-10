@@ -439,7 +439,7 @@ svg { display: block; }
   display: grid; grid-template-columns: 96px 1fr; align-items: baseline;
   padding: 14px 0; border-top: 1px solid rgba(255,248,238,.25);
   font: 500 clamp(1.05rem, 1.6vw, 1.25rem)/1.3 var(--serif);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .contact li .code { margin: 0; }
 .contact li a { text-decoration: none; }
@@ -638,7 +638,7 @@ svg { display: block; }
 
 /* ── Scroll progress + paint splats ───────── */
 .progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70;
+  position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; z-index: 1;
   background: linear-gradient(90deg, var(--brick), var(--ochre), var(--meadow), var(--cherwell));
   transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
@@ -724,6 +724,12 @@ svg { display: block; }
   .svc__swatch { aspect-ratio: 16 / 10; }
   .tile i { height: 44px; }
   .tile input:checked + span i { height: 54px; }
+  .family__chips { height: 470px; }
+  .paper { margin-left: 18px; }
+  .contact li { grid-template-columns: 84px 1fr; }
+  .fchip .chip__name { font-size: 1.45rem; }
+  .fchip--dad { width: 60%; }
+  .fchip--son { width: 52%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
