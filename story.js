@@ -168,6 +168,7 @@
   rad.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
 
   // ── stylised university landmarks around the Radcliffe Camera ──
+  let tomPaint, magPaint, maryPaint, soulsPaint, shelPaint, bridgePaint;
   const stoneL = std("#DCCBA6", 0.85);
   const leadM = std("#77736B", 0.5, { metalness: 0.25 });
   const goldM = std("#C9A25B", 0.35, { metalness: 0.7 });
@@ -208,13 +209,14 @@
   // Tom Tower, Christ Church — Wren's octagonal belfry and ogee cupola over the gate
   {
     const g = landmark(-48, 22);
+    tomPaint = paintMat({ base: "#77736B", paint: C.ochre, top: 29.2, bottom: 17, roughness: 0.5 });
     at(boxM(36, 9, 7, stoneM), 0, 4.5, 0, g);
     crenellate(g, 36, 7, 9, stoneM);
     at(boxM(9, 15, 9, stoneL), 0, 7.5, 1.2, g);
     at(boxM(3.4, 5.2, 0.2, darkM), 0, 2.6, 5.75, g);
     for (const sx of [-1, 1]) {
       at(cyl(1.1, 1.1, 17, 8, stoneL), sx * 4.6, 8.5, 5.6, g);
-      at(ogee(1.25, 2.6, 8, leadM), sx * 4.6, 17, 5.6, g);
+      at(ogee(1.25, 2.6, 8, tomPaint), sx * 4.6, 17, 5.6, g);
     }
     at(cyl(3.9, 4.2, 6.5, 8, stoneL), 0, 18.25, 1.2, g);
     for (let i = 0; i < 8; i++) {
@@ -222,7 +224,7 @@
       const o = at(boxM(1, 3.6, 0.2, darkM), Math.sin(a) * 3.95, 18.4, 1.2 + Math.cos(a) * 3.95, g);
       o.rotation.y = a;
     }
-    at(ogee(4.25, 7.5, 8, leadM), 0, 21.5, 1.2, g);
+    at(ogee(4.25, 7.5, 8, tomPaint), 0, 21.5, 1.2, g);
     at(cyl(0.5, 0.6, 1.2, 8, stoneL), 0, 29.4, 1.2, g);
     at(new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), goldM), 0, 30.3, 1.2, g);
     shadowAll(g);
@@ -232,15 +234,16 @@
   {
     const g = landmark(74, 16);
     const H = 34;
-    at(boxM(8, H, 8, stoneL), 0, H / 2, 0, g);
+    magPaint = paintMat({ base: "#DCCBA6", paint: "#D4A5A0", top: 41.5, bottom: 0, roughness: 0.85 });
+    at(boxM(8, H, 8, magPaint), 0, H / 2, 0, g);
     for (const y of [9, 18, 26]) at(boxM(8.5, 0.5, 8.5, stoneM), 0, y, 0, g);
     for (let f = 0; f < 4; f++) for (const s of [-1.6, 1.6]) opening(g, 4.02, f, s, 30, 1.1, 5.4);
-    crenellate(g, 8, 8, H, stoneL, 0, 0, 1.4);
+    crenellate(g, 8, 8, H, magPaint, 0, 0, 1.4);
     for (const [x, z] of corners) {
-      at(cyl(0.7, 0.7, H + 1.5, 8, stoneL), x * 3.9, (H + 1.5) / 2, z * 3.9, g);
-      pinnacle(g, x * 3.9, H + 1.5, z * 3.9, 5.5, 0.55, stoneL);
+      at(cyl(0.7, 0.7, H + 1.5, 8, magPaint), x * 3.9, (H + 1.5) / 2, z * 3.9, g);
+      pinnacle(g, x * 3.9, H + 1.5, z * 3.9, 5.5, 0.55, magPaint);
     }
-    for (const [x, z] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) pinnacle(g, x * 3.9, H + 0.8, z * 3.9, 3.2, 0.35, stoneL);
+    for (const [x, z] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) pinnacle(g, x * 3.9, H + 0.8, z * 3.9, 3.2, 0.35, magPaint);
     at(boxM(20, 8, 7, stoneM), -14, 4, 2, g);
     crenellate(g, 20, 7, 8, stoneM, -14, 2);
     shadowAll(g);
@@ -257,7 +260,8 @@
       pinnacle(g, x * 2.1, 20.3, z * 3.3, 4.5, 0.3);
       pinnacle(g, x * 3.3, 20.3, z * 2.1, 4.5, 0.3);
     }
-    at(new THREE.Mesh(new THREE.ConeGeometry(2.7, 24, 8), stoneM), 0, 32.3, 0, g);
+    maryPaint = paintMat({ base: C.stone, paint: C.meadow, top: 44.4, bottom: 20.3, roughness: 0.8 });
+    at(new THREE.Mesh(new THREE.ConeGeometry(2.7, 24, 8), maryPaint), 0, 32.3, 0, g);
     at(boxM(22, 11, 9, stoneD), 15, 5.5, 0, g);
     crenellate(g, 22, 9, 11, stoneD, 15, 0);
     shadowAll(g);
@@ -266,16 +270,17 @@
   // All Souls — Hawksmoor's slender twin towers over the quad
   {
     const g = landmark(40, -10);
+    soulsPaint = paintMat({ base: "#DCCBA6", paint: C.cherwell, top: 28.2, bottom: 0, roughness: 0.85 });
     at(boxM(28, 8, 6, stoneM), 0, 4, -4, g);
     crenellate(g, 28, 6, 8, stoneM, 0, -4);
     for (const sx of [-1, 1]) {
       const x = sx * 4.2;
-      at(boxM(3.4, 15, 3.4, stoneL), x, 7.5, 0, g);
-      at(boxM(2.8, 5, 2.8, stoneL), x, 17.5, 0, g);
-      for (const [px, pz] of corners) pinnacle(g, x + px * 1.5, 15, pz * 1.5, 2.8, 0.25, stoneL);
-      at(boxM(2, 3.5, 2, stoneL), x, 21.75, 0, g);
-      for (const [px, pz] of corners) pinnacle(g, x + px * 1.1, 20, pz * 1.1, 2.2, 0.2, stoneL);
-      pinnacle(g, x, 23.5, 0, 4.5, 0.5, stoneL);
+      at(boxM(3.4, 15, 3.4, soulsPaint), x, 7.5, 0, g);
+      at(boxM(2.8, 5, 2.8, soulsPaint), x, 17.5, 0, g);
+      for (const [px, pz] of corners) pinnacle(g, x + px * 1.5, 15, pz * 1.5, 2.8, 0.25, soulsPaint);
+      at(boxM(2, 3.5, 2, soulsPaint), x, 21.75, 0, g);
+      for (const [px, pz] of corners) pinnacle(g, x + px * 1.1, 20, pz * 1.1, 2.2, 0.2, soulsPaint);
+      pinnacle(g, x, 23.5, 0, 4.5, 0.5, soulsPaint);
     }
     shadowAll(g);
   }
@@ -284,13 +289,14 @@
   {
     const g = landmark(-8, -40);
     const H = 11;
+    shelPaint = paintMat({ base: "#77736B", paint: "#B9C7C4", top: H + 10, bottom: H, roughness: 0.5 });
     at(boxM(18, H, 10, stoneL), 0, H / 2, 4, g);
     at(new THREE.Mesh(new THREE.CylinderGeometry(9, 9, H, 28, 1, false, Math.PI / 2, Math.PI), stoneL), 0, H / 2, -1, g);
     for (const x of [-6, -2, 2, 6]) at(boxM(1.3, 3, 0.12, darkM), x, 6, 9.07, g);
-    const roofDome = at(new THREE.Mesh(new THREE.SphereGeometry(10.5, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), leadM), 0, H, 1.5, g);
+    const roofDome = at(new THREE.Mesh(new THREE.SphereGeometry(10.5, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), shelPaint), 0, H, 1.5, g);
     roofDome.scale.set(1, 0.32, 1.05);
     at(cyl(2.3, 2.3, 3.2, 8, stoneL), 0, H + 3.3 + 1.6, 1.5, g);
-    at(ogee(2.6, 3.4, 8, leadM), 0, H + 6.5, 1.5, g);
+    at(ogee(2.6, 3.4, 8, shelPaint), 0, H + 6.5, 1.5, g);
     at(new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 8), goldM), 0, H + 10.1, 1.5, g);
     shadowAll(g);
   }
@@ -298,15 +304,16 @@
   // Bridge of Sighs, Hertford College — a covered bridge on an arch between two blocks
   {
     const g = landmark(-32, -18);
+    bridgePaint = paintMat({ base: "#DCCBA6", paint: "#C08A68", top: 10.6, bottom: 2, roughness: 0.85 });
     for (const sx of [-1, 1]) {
       at(boxM(12, 13, 8, stoneM), sx * 10, 6.5, 0, g);
       const r = at(new THREE.Mesh(roofGeo(12.4, 8.6, 3), roofM), sx * 10, 13, 0, g);
       r.castShadow = true;
     }
-    at(boxM(8.2, 3.6, 4.2, stoneL), 0, 8.2, 0, g);
-    at(boxM(8.8, 0.5, 4.6, stoneL), 0, 10.2, 0, g);
-    for (const z of [2.1, -2.1]) at(new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.45, 8, 24, Math.PI), stoneL), 0, 2.5, z, g);
-    for (const sx of [-1, 1]) at(boxM(1.4, 2.6, 4.2, stoneL), sx * 3.4, 5.1, 0, g);
+    at(boxM(8.2, 3.6, 4.2, bridgePaint), 0, 8.2, 0, g);
+    at(boxM(8.8, 0.5, 4.6, bridgePaint), 0, 10.2, 0, g);
+    for (const z of [2.1, -2.1]) at(new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.45, 8, 24, Math.PI), bridgePaint), 0, 2.5, z, g);
+    for (const sx of [-1, 1]) at(boxM(1.4, 2.6, 4.2, bridgePaint), sx * 3.4, 5.1, 0, g);
     for (const x of [-2.5, 0, 2.5]) at(boxM(1.5, 2, 0.12, darkM), x, 8.3, 2.13, g);
     shadowAll(g);
   }
@@ -633,21 +640,22 @@
 
   /* ── landmark labels that follow the buildings during the flyover ── */
   const marks = [
-    ["Radcliffe Camera", "James Gibbs · 1749", 0, 31, 0],
-    ["Tom Tower", "Christopher Wren · 1682", -48, 31.5, 23.2],
-    ["University Church", "Spire c. 1320", 16, 45.5, 16],
-    ["All Souls", "Hawksmoor’s twin towers", 40, 29, -10],
-    ["Sheldonian Theatre", "Christopher Wren · 1669", -8, 22.5, -38.5],
-    ["Bridge of Sighs", "Hertford College · 1914", -32, 12.5, -18],
-    ["Magdalen Tower", "Completed 1509", 74, 41.5, 16],
+    ["Radcliffe Camera", "James Gibbs · 1749", 0, 31, 0, "Merton Brick", C.brick, dome.material],
+    ["Tom Tower", "Christopher Wren · 1682", -48, 31.5, 23.2, "Christ Church Ochre", C.ochre, tomPaint],
+    ["University Church", "Spire c. 1320", 16, 45.5, 16, "Port Meadow", C.meadow, maryPaint],
+    ["All Souls", "Hawksmoor’s twin towers", 40, 29, -10, "Cherwell", C.cherwell, soulsPaint],
+    ["Sheldonian Theatre", "Christopher Wren · 1669", -8, 22.5, -38.5, "Isis Mist", "#B9C7C4", shelPaint],
+    ["Bridge of Sighs", "Hertford College · 1914", -32, 12.5, -18, "Headington Clay", "#C08A68", bridgePaint],
+    ["Magdalen Tower", "Completed 1509", 74, 41.5, 16, "Magdalen Rose", "#D4A5A0", magPaint],
   ];
   const labelBox = section.querySelector(".story__labels");
-  const labels = marks.map(([name, sub, x, y, z]) => {
+  const labels = marks.map(([name, sub, x, y, z, paintName, hex, mat]) => {
     const el = document.createElement("div");
     el.className = "lm";
-    el.innerHTML = `<div class="lm__card"><span class="lm__name">${name}</span><span class="lm__sub">${sub}</span></div><i></i>`;
+    el.innerHTML = `<div class="lm__card"><span class="lm__name">${name}</span><span class="lm__sub">${sub}</span>` +
+      `<span class="lm__paint"><b style="background:${hex}"></b>${paintName}</span></div><i></i>`;
     labelBox.appendChild(el);
-    return { el, pos: new THREE.Vector3(x, y, z).add(sky0.position) };
+    return { el, mat, pos: new THREE.Vector3(x, y, z).add(sky0.position) };
   });
   const proj = new THREE.Vector3(), toMark = new THREE.Vector3();
   // hide a label when its building is behind another one
@@ -672,11 +680,22 @@
       proj.copy(l.pos).project(camera);
       const on = !l.hidden && proj.z < 1 && Math.abs(proj.x) < 0.9 && proj.y < 1.25 && proj.y > -0.6;
       l.el.classList.toggle("is-on", on);
+      l.el.classList.toggle("is-painted", l.mat.userData.u.uProg.value > 0.3);
       // keep the card below the header even when the tip of the building is off the top
       const y = Math.max(((1 - proj.y) / 2) * h, 150);
-      const x = Math.min(Math.max(((proj.x + 1) / 2) * w, 90), w - 90);
-      l.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      l.x = Math.min(Math.max(((proj.x + 1) / 2) * w, 90), w - 90);
+      l.y = y;
+      l.on = on;
     }
+    // nudge labels apart so their cards never sit on top of each other
+    const shown = labels.filter((l) => l.on).sort((a, b) => a.y - b.y);
+    for (let i = 0; i < shown.length; i++) {
+      for (let j = 0; j < i; j++) {
+        const a = shown[j], b = shown[i];
+        if (Math.abs(a.x - b.x) < 190 && Math.abs(a.y - b.y) < 70) b.y = a.y + 70;
+      }
+    }
+    for (const l of labels) l.el.style.transform = `translate3d(${l.x.toFixed(1)}px, ${l.y.toFixed(1)}px, 0)`;
   }
 
   /* ── scroll + render loop ──────────────────────────────────────── */
@@ -719,8 +738,14 @@
     camera.lookAt(camTarget);
 
     // paint progress for each part of the story
-    dome.material.userData.u.uProg.value = range(prog, 0.09, 0.15);
-    drum.material.userData.u.uProg.value = range(prog, 0.13, 0.19);
+    tomPaint.userData.u.uProg.value = range(prog, 0.06, 0.11);
+    bridgePaint.userData.u.uProg.value = range(prog, 0.08, 0.125);
+    shelPaint.userData.u.uProg.value = range(prog, 0.095, 0.14);
+    dome.material.userData.u.uProg.value = range(prog, 0.10, 0.15);
+    drum.material.userData.u.uProg.value = range(prog, 0.14, 0.19);
+    maryPaint.userData.u.uProg.value = range(prog, 0.12, 0.17);
+    soulsPaint.userData.u.uProg.value = range(prog, 0.14, 0.19);
+    magPaint.userData.u.uProg.value = range(prog, 0.165, 0.215);
     ext.userData.u.uProg.value = range(prog, 0.29, 0.43);
     doorM.userData.u.uProg.value = range(prog, 0.38, 0.475);
     inner.userData.u.uProg.value = range(prog, 0.613, 0.742);

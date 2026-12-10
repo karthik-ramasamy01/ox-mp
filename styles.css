@@ -599,6 +599,14 @@ svg { display: block; }
 }
 .lm__name { font: italic 500 16px/1.1 var(--serif); }
 .lm__sub { font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ochre); }
+.lm__paint {
+  display: flex; align-items: center; gap: 6px;
+  max-height: 0; opacity: 0; overflow: hidden;
+  font: 500 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #FFF8EE;
+  transition: max-height .4s var(--ease), opacity .4s, margin .4s;
+}
+.lm__paint b { width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+.lm.is-painted .lm__paint { max-height: 16px; opacity: 1; margin-top: 4px; }
 .lm i { position: absolute; left: -.5px; bottom: 0; width: 1px; height: 30px; background: linear-gradient(rgba(255, 248, 238, .7), rgba(255, 248, 238, .1)); }
 .lm i::after { content: ""; position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--ochre); box-shadow: 0 0 0 4px rgba(217, 164, 65, .25); }
 .story__skip {
