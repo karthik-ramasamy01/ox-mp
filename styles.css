@@ -459,6 +459,34 @@ svg { display: block; }
 }
 .readmore:hover { color: var(--brick); }
 
+/* ── FAQ ──────────────────────────────────── */
+.faq {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 96px);
+  padding: clamp(72px, 10vw, 140px) var(--gutter); border-top: 1px solid var(--rule);
+}
+.faq__head { position: sticky; top: 110px; align-self: start; margin-bottom: 0; }
+.faq__ask { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.faq__list { border-top: 1px solid var(--rule); }
+.faq__item { border-bottom: 1px solid var(--rule); }
+.faq__item summary {
+  display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 12px;
+  padding: 22px 0; cursor: pointer; list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__n { font: 500 12px/1 var(--mono); letter-spacing: .08em; color: var(--ink-soft); }
+.faq__q { font: 600 clamp(1.15rem, 1.8vw, 1.4rem)/1.25 var(--serif); letter-spacing: -.01em; font-variation-settings: "SOFT" 100; transition: color .2s; }
+.faq__item summary:hover .faq__q { color: var(--brick); }
+.faq__item i { position: relative; width: 28px; height: 28px; border-radius: 50%; background: rgba(30,42,43,.07); transition: background .25s, transform .35s var(--ease); }
+.faq__item i::before, .faq__item i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease), background .25s; }
+.faq__item i::after { transform: rotate(90deg); }
+.faq__item[open] i { background: var(--brick); transform: rotate(180deg); }
+.faq__item[open] i::before, .faq__item[open] i::after { background: #fff; }
+.faq__item[open] i::after { transform: rotate(0deg); }
+.faq__a { padding: 0 40px 24px 56px; }
+.faq__a p { max-width: 60ch; color: var(--ink-soft); }
+.faq__item[open] .faq__a { animation: faqIn .4s var(--ease); }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } }
+
 /* ── Quote wizard ────────────────────────── */
 .quote-sec {
   display: grid; grid-template-columns: 1fr 1.15fr;
@@ -732,6 +760,8 @@ svg { display: block; }
   .vis__grid { grid-template-columns: minmax(0, 1fr); }
   .quote-sec { grid-template-columns: minmax(0, 1fr); }
   .word__grid { grid-template-columns: minmax(0, 1fr); }
+  .faq { grid-template-columns: minmax(0, 1fr); }
+  .faq__head { position: static; }
   .dock {
     display: grid; grid-template-columns: repeat(3, 1fr);
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50;
@@ -761,6 +791,8 @@ svg { display: block; }
   .form__row { grid-template-columns: 1fr; }
   .layer { --step: 10px; grid-template-columns: 1fr; gap: 6px; }
   .palette { grid-template-columns: repeat(3, 1fr); }
+  .faq__item summary { grid-template-columns: 32px 1fr 28px; gap: 10px; }
+  .faq__a { padding: 0 0 22px 42px; }
   .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; }
   .scenes button { padding: 9px 14px; font-size: 14px; }
   .hz__note { grid-template-columns: 1fr; }

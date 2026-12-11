@@ -419,7 +419,7 @@ function loader(done) {
 
 function scrollScenes() {
   // generic reveals
-  const items = $$(".sec-head > :not(h2), .quote, .readmore, .room, .vis__panel, .wiz, .contact li, .quote-sec__intro > p, .visit li, .dial__cap, .marquee");
+  const items = $$(".sec-head > :not(h2), .quote, .readmore, .room, .vis__panel, .wiz, .contact li, .quote-sec__intro > p, .visit li, .faq__item, .dial__cap, .marquee");
   gsap.set(items, { y: 40, opacity: 0 });
   const show = (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true });
   const io = new IntersectionObserver((entries) => {
@@ -523,6 +523,12 @@ function scrollScenes() {
   }
 
   if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  // opening an answer changes the page height; keep scroll animations lined up
+  let faqTimer;
+  $$(".faq__item").forEach((d) => d.addEventListener("toggle", () => {
+    clearTimeout(faqTimer);
+    faqTimer = setTimeout(() => ScrollTrigger.refresh(), 350);
+  }));
 }
 
 

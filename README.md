@@ -67,4 +67,6 @@ changes (e.g. you stop using Formspree, add analytics), update that page.
 - Checkatrade score / review count (site says 9.8 and 36+; Checkatrade may now show ~40+).
 - The landmark dates in the opening animation.
 - Public liability insurance — if yes, it's worth adding "Fully insured" to the site.
+- The FAQ answers in `index.html` (section `#faq`, plus the matching FAQPage data in the page head) —
+  especially: supplying paint, moving furniture, tidy-up, and the areas covered.
 - The retention periods in the privacy notice (12 months for enquiries, ~6 years for customer records).
