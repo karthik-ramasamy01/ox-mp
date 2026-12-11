@@ -524,34 +524,22 @@
   lampLight.position.set(2.2, 1.8, -3.8);
   house.add(roomLight, lampLight);
 
-  // a mural on the left wall, revealed brush stroke by brush stroke
+  // a feature wall on the left: deep "Radcliffe Ink" with classic panelling, painted on stroke by stroke
   const muralCanvas = document.createElement("canvas");
   muralCanvas.width = 1024; muralCanvas.height = 576;
-  (function drawMural(g) {
+  (function drawFeatureWall(g) {
     const w = 1024, h = 576;
-    const skyG = g.createLinearGradient(0, 0, 0, h);
-    skyG.addColorStop(0, "#E7B65A"); skyG.addColorStop(0.6, "#D47B4F"); skyG.addColorStop(1, "#B5553C");
-    g.fillStyle = skyG; g.fillRect(0, 0, w, h);
-    g.fillStyle = "#F6E7C1"; g.beginPath(); g.arc(720, 230, 95, 0, Math.PI * 2); g.fill();
-    const hill = (col, pts) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, h); pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(w, h); g.fill(); };
-    hill("#3D6A84", [[0, 380], [180, 330], [380, 360], [600, 310], [820, 350], [1024, 320]]);
-    // skyline silhouette
-    g.fillStyle = "#1E2A2B";
-    g.fillRect(380, 300, 200, 70);
-    g.beginPath(); g.arc(480, 300, 62, Math.PI, 0); g.fill();
-    g.fillRect(470, 214, 20, 26); g.fillRect(478, 196, 4, 20);
-    for (let i = 0; i < 8; i++) { g.fillStyle = "#D47B4F"; g.fillRect(392 + i * 24, 312, 7, 44); }
-    g.fillStyle = "#1E2A2B";
-    for (const [x, hh] of [[250, 150], [300, 110], [660, 170], [730, 120], [180, 90], [820, 100]]) {
-      g.fillRect(x, 370 - hh * 0.45, 26, hh * 0.45 + 10);
-      g.beginPath(); g.moveTo(x - 4, 370 - hh * 0.45); g.lineTo(x + 13, 370 - hh); g.lineTo(x + 30, 370 - hh * 0.45); g.fill();
-    }
-    g.fillRect(0, 360, w, 30);
-    hill("#6F8B5E", [[0, 430], [220, 400], [460, 440], [700, 395], [1024, 430]]);
-    hill("#4F6A42", [[0, 500], [300, 470], [620, 505], [880, 470], [1024, 490]]);
-    g.strokeStyle = "#1E2A2B"; g.lineWidth = 5; g.lineCap = "round";
-    for (const [x, y, s] of [[260, 120, 18], [300, 150, 13], [900, 110, 16], [860, 150, 11]]) {
-      g.beginPath(); g.moveTo(x - s, y - s * 0.5); g.quadraticCurveTo(x - s * 0.4, y - s * 0.6, x, y); g.quadraticCurveTo(x + s * 0.4, y - s * 0.6, x + s, y - s * 0.5); g.stroke();
+    const base = g.createLinearGradient(0, 0, w, h);
+    base.addColorStop(0, "#2C3B52"); base.addColorStop(1, "#222F43");
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    // three raised panels: a light edge on top/left, a shadow on bottom/right
+    const panels = [[60, 60, 270, 456], [377, 60, 270, 456], [694, 60, 270, 456]];
+    for (const [x, y, pw, ph] of panels) {
+      g.lineWidth = 10;
+      g.strokeStyle = "rgba(255,255,255,.10)"; g.beginPath(); g.moveTo(x, y + ph); g.lineTo(x, y); g.lineTo(x + pw, y); g.stroke();
+      g.strokeStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.moveTo(x + pw, y); g.lineTo(x + pw, y + ph); g.lineTo(x, y + ph); g.stroke();
+      g.lineWidth = 3;
+      g.strokeStyle = "rgba(255,255,255,.07)"; g.strokeRect(x + 22, y + 22, pw - 44, ph - 44);
     }
   })(muralCanvas.getContext("2d"));
   const muralTex = new THREE.CanvasTexture(muralCanvas);
